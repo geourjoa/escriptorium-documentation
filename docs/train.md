@@ -10,54 +10,108 @@ date: 2023-03-09
 
 ## Training rights
 
-Training models starts from the "Images" tab (also accessible at `base_url/document/{doc_id}/images`). By default, not every user have the right to train models.
+Not every user has the right to train models: it is the "Can train models" permission. It is enforced in the interface and in the [API](api.md).
 
-- If you do, a "Train" button will be displayed on a document's dashboard.
+- If you have it, a "Train Model" button is displayed on a document's "Images" tab (also accessible at `{base_url}/document/{doc_id}/images/`) and a "Training" entry appears in the navigation bar.
+- If you don't, neither is visible and you will not be able to start a training task through the API.
 
 ![image: the train button is visible when the user has the right to train](img/train/train_rights_yes.png "The train button is visible when the user has the right to train models")
 
-- If you don't, the button won't be visible and you will not be able to start a training task through the [API](api.md)
-
 ![image: the train button is not visible when the user doesn't have the right to train](img/train/train_rights_no.png "The train button is not visible when the user doesn't have the right to train models")
 
-If you are the administrator of your application you can activate this right in the [back-end](administrators.md#back-end). Otherwise, you should simply get in touch with the administrator of the server you are using.
+If you are the administrator of your application you can give this right to a user in the [back-end](administrators.md#back-end) (user permissions, "Can train models"). You can also add it to the default permissions in the "Instance settings", so that every newly created account gets it automatically; existing accounts are not changed. Otherwise, you should simply get in touch with the administrator of the server you are using.
 
-## Train a transcription model
+!!! Note "Legacy interface"
+    In the legacy interface, the button is simply called "Train" and is also hidden for users who don't have the right.
 
-To train a transcription model in eScriptorium, you need to possess transcriptions ([ground truth](#ground-truth)). All the mobilized images/transcriptions must be in the same document.
+## Models and formats
 
-From the "Images" tab:
+<!-- todo: the kraken.re links of this page (ketos, fine tuning, training) predate kraken 7 and must be checked -->
 
-- Select the document parts you want to use to train the model,
-- Click on "Train", then select "Recognizer",
-- In the form, select the [transcription version](transcribe.md#transcription-versions), give an explicit name to your new model and/or select an existing model to perform [fine tuning](#fine-tuning),
-- Once the form is filled, click on "Train".
+Training relies on [kraken](https://kraken.re) (version 7.1 in this release of eScriptorium). The architecture of the model you train depends on the base model you choose to fine-tune:
 
-The training task is now placed in a queue and will start soon. When training is finished, you will receive a notification.  
+- Recognition (transcription) models: the PPOCRv6 architecture is supported, along with the VGSL architecture used by earlier kraken models.
+- Segmentation models: the D-FINE architecture is supported, along with kraken's default baseline (blla) architecture.
+- Without a base model, kraken's default architecture for the model type is used.
+
+Models trained in eScriptorium are saved as `.safetensors` files. eScriptorium can still import and use older `.mlmodel` files, see [importing a model](import.md#import-models).
+
+## Train a model
+
+!!! Note "Legacy interface"
+    The steps below describe the new interface. The [legacy flow](#legacy-training-flow) is described further down.
+
+Training is done from a dedicated "Model Training" page (`{base_url}/training/`), reachable from the "Training" entry of the navigation bar, or from a document's "Images" tab.
+
+### Select the training data
+
+- From a document's "Images" tab, select the images you want to use and click on "Train Model": the page opens with your selection already staged.
+- Or open the "Training" page directly and use its two tabs:
+    - "Browse": browse your projects and documents and add images to the selection.
+    - "Selected Documents and Parts": the list of the images currently staged, grouped by document.
+
+The selection is called a *collection*. A collection can include images from several documents (training data no longer has to come from a single document). In the "Manage Collection" panel you can:
+
+- name the collection (click on its name; unnamed ones are called "Untitled Collection"),
+- click on "Save Collection" to save it (an asterisk next to the name means there are unsaved changes),
+- reopen a saved collection with "Load Collection:",
+- click on "Start New" to begin a new, empty selection.
 
 !!! Warning
-    We do not recommend checking the "Overwrite the existing model file" since it will erase the original model.
+    You must save the selection as a collection before you can train. If you start training with unsaved changes, eScriptorium warns you that these changes will not be part of the training data.
 
-![image: starting a training task for a text recognizer in eScriptorium](img/train/train_recognizer.gif "Train a text recognizer in eScriptorium before cancelling the task.")
+### Fill in the training form
 
-## Train a segmentation model
+In the "Train Model" section at the bottom of the page:
 
-To train a segmentation model in eScriptorium, the process is the same as previously described. You need [training data](segment.md) to train a segmentation model. All the mobilized images/segment annotations must be in the same document.  
+- **Model Type**: "Recognition" or "Segmentation".
+- **Model Name**: an explicit name for your new model (required, unless you overwrite an existing model).
+- **Base Model (optional)**: choose a model to [fine tune](#fine-tuning), or leave blank to train from scratch. Models are grouped as "Your Models", "Shared Models" and "Public Models".
+- **Overwrite existing**: replaces the file of the selected base model instead of creating a new model. It is only possible for models you own.
 
-From the "Images" tab:
+Then click on "Start Training". A "Training job successfully queued!" message confirms that the task is placed in a queue; it will start soon. When training is finished, you will receive a notification.
 
-- Select the document parts you want to use to train the model,
-- Click on "Train", then select "Segmenter",
-- In the form, give an explicit name to your new model and/or select an existing model to perform [fine tuning](#fine-tuning),
-- Click on "Train"
+!!! Warning
+    We do not recommend checking "Overwrite existing" since it will erase the original model.
 
 !!! Tip
-    Fine tuning [blla.mlmodel](https://github.com/mittagessen/kraken/blob/master/kraken/blla.mlmodel), Kraken's default segmentation model, works better than training a segmentation model from scratch.  
+    For segmentation, fine tuning [blla.mlmodel](https://github.com/mittagessen/kraken/blob/master/kraken/blla.mlmodel), Kraken's default segmentation model, works better than training a segmentation model from scratch.
 
-!!! Warning
-    We do not recommend checking the "Overwrite the existing model file" since it will erase the original model.
+### Training data requirements
 
-![image: starting a training task in eScriptorium to create a segmenter](img/train/train_segmenter.gif "Start training a segmenter in eScriptorium and cancel the task.")
+- To train a transcription model, you need transcriptions ([ground truth](#ground-truth)): lines with an empty transcription are ignored, and training data with no text at all is refused ("Empty Ground Truth data.").
+- To train a segmentation model, you need [training data](segment.md) with at least 2 images ("Segmentation training requires at least 2 images.").
+- A collection cannot be empty.
+- A public model can only be cloned: you can use it as a base model but you can't overwrite it. In general you can't overwrite the file of a model you don't own ("You can't overwrite the existing file of a model you don't own.").
+- A model that is already training can't be selected as a base model ("The model is already training.").
+- Either give a name to the new model or choose a model to overwrite.
+
+If training finishes without improving on the base model, you receive the warning "Training didn't get better results than base model!" and the base model's file is kept.
+
+## Legacy training flow
+
+!!! Note "Legacy interface"
+    In the legacy interface, training starts from the "Images" tab of a single document (all the images and transcriptions must be in the same document), with the "Train" button.
+
+    To train a transcription model:
+
+    - Select the document parts you want to use to train the model,
+    - Click on "Train", then select "Recognizer",
+    - In the form, select the [transcription version](transcribe.md#transcription-versions), give an explicit name to your new model and/or select an existing model to perform [fine tuning](#fine-tuning),
+    - Once the form is filled, click on "Train".
+
+    To train a segmentation model:
+
+    - Select the document parts you want to use to train the model,
+    - Click on "Train", then select "Segmenter",
+    - In the form, give an explicit name to your new model and/or select an existing model to perform [fine tuning](#fine-tuning),
+    - Click on "Train".
+
+    The checkbox "Overwrite the existing model file" erases the original model, so we do not recommend it.
+
+![image: starting a training task for a text recognizer in eScriptorium](img/train/train_recognizer.gif "Train a text recognizer in the legacy interface before cancelling the task.")
+
+![image: starting a training task in eScriptorium to create a segmenter](img/train/train_segmenter.gif "Start training a segmenter in the legacy interface and cancel the task.")
 
 ## Training parameters
 
@@ -86,7 +140,7 @@ eScriptorium follows Kraken's behavior when selecting the best model. It is not 
 
 ### Using task reports
 
-[Task reports](users.md#task-reports) provide users with more detailed information on various tasks, including training.  
+[Task reports](users.md#task-reports) (the "My Tasks" page) provide users with more detailed information on various tasks, including training.  
 
 It displays information about the status of the task (queued, running, finished, crashed, canceled), its execution time and the resources used to complete it (CPU/GPU). You can click on "Details" to get more information on the task.  
 
