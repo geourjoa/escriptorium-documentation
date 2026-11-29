@@ -10,7 +10,10 @@ date: 2023-10-09
 
 This section introduces the **segmentation panel** and some related features. The segmentation panel is [one of the panels available](terminology.md#edition-panels) in the "Edit" tab, once you are in a document (`{base_url}/document/{document-id}/images/`).
 
-The segmentation panel is toggled by clicking on the "Segmentation" button at the top of the page (or by pressing ++control+3++).
+The segmentation panel is added with the "Add Panel" button of the editor, then "Segmentation" (up to 3 panels can be open at once).
+
+!!! Note "Legacy interface"
+    eScriptorium has [two interfaces](index.md#two-interfaces). In the legacy interface, the segmentation panel is toggled by clicking on the "Segmentation" button at the top of the page (or by pressing ++control+3++). This page describes the new interface, and mentions the differences with the legacy one where they matter.
 
 ![image: Activation of the segmentation panel in eScriptorium](img/segment/segmentation_panel.gif "The 3rd panel is used to manually edit the segmentation")
 
@@ -50,9 +53,12 @@ However, you could have decided to annotate the layout more precisely. For examp
 !!! note
     We show here how to manually create segments, but it is possible to automatically perform [regions segmentation](predict.md#predict-the-segmentation) with a machine learning model!
 
-You can manually draw bounding boxes inside the Segmentation panel. To do so, switch from baseline editing mode to region mode, by clicking the **mosaic** button, or by pressing ++r++.
+You can manually draw bounding boxes inside the Segmentation panel. To do so, switch to **Regions** mode with the Lines / Masks / Regions switch of the panel toolbar, or by pressing ++r++. Then activate the **Add region** tool (++a++).
 
 You can now draw bounding boxes on the image, covering the portion of the image you want to annotate. To draw a rectangle, click on where you want one of the corner and then where you want the opposite corner. You draw green rectangles by default.
+
+!!! Note "Legacy interface"
+    In the legacy interface, switch from baseline editing mode to region mode by clicking the **mosaic** button (or pressing ++r++). There is no "Add region" tool: you can draw as soon as you are in region mode.
 
 ![image: Drawing bounding boxes in the Segmenting panel of eScriptorium](img/segment/bounding_boxes_drawing.gif "Several bounding boxes are drawn around meaningful text regions.")
 
@@ -60,7 +66,10 @@ You can modify a text region by clicking on it to make it "active". Once active,
 
 ![image: illustration of how to make a region active before changing the location of its vertexes](img/segment/resizing_text_region.gif "Resizing a text region")
 
-You can delete an active region by clicking on the red trashcan button, or by pressing ++delete++.
+You can delete an active region with the **delete** menu of the toolbar (it appears when something is selected), or by pressing ++delete++.
+
+!!! Note "Legacy interface"
+    In the legacy interface, the delete buttons are two trashcans: the red one deletes the selected lines/regions, the yellow one deletes the selected points only.
 
 <!--!!! note
     Keep in mind that you can always press ++ctrl+z++ to undo any modification.-->
@@ -69,9 +78,9 @@ You can delete an active region by clicking on the red trashcan button, or by pr
     Several common shortcuts available in vectorial drawing software like GIMP or Adobe Illustrator can be used in the segmentation panel when drawing or modifying regions OR lines. Some of them are described in the "Text line segmentation" section. You should check it out.
 
 !!! tip
-    All advanced features are described in a help window, just click on **`?`** in the Segmentation panel.  
+    In the legacy interface, all advanced features are described in a help window, just click on **`?`** in the Segmentation panel.  
 
-    You should also check [the shortcut page](shortcuts.md#edition-page---segmentation-panel) in this documentation!
+    You should also check [the shortcut page](shortcuts.md#edition-page-segmentation-panel) in this documentation!
 
 !!! note
     It is possible to create nested text regions or to have several regions overlapping. Note, however that this may cause strange behavior when you want to associate a series of lines to their corresponding regions, and above all that it is not possible to efficiently train a segmentation model to produce overlapping regions: currently kraken segmentation models are not able to assign more than one type to a pixel.
@@ -90,10 +99,10 @@ In eScriptorium, segments are made of two elements:
 
 ### Draw baselines or toplines
 
-!!! Note "Deactivate region mode"
-    First of all, make sure you are not in "region mode": the **mosaic** button should be blue and not green and clicking on the image should make you draw blue lines instead of green rectangles. If there are any region drawn on the image, they should appear as colored outlines in stead of fully colored rectangles.
+!!! Note "Switch to lines mode"
+    First of all, make sure you are in **Lines** mode (or **Masks** mode) and not in **Regions** mode: use the Lines / Masks / Regions switch of the panel toolbar, or press ++l++ (lines), ++m++ (masks) or ++r++ (regions). Then activate the **Add lines** tool (++a++): clicking on the image now draws lines. With the **select** tool (++s++), clicking on an empty part of the image only clears the selection.
 
-    To deactivate the "region mode", click on the **mosaic button**, or just press ++r++.
+    In the legacy interface, there is no Lines / Masks / Regions switch: make sure the **mosaic** button is blue and not green, and click on it (or press ++r++) to leave the "region mode".
 
 !!! note
     We show here how to manually create segments, but it is possible to automatically perform [text lines segmentation](predict.md#predict-the-segmentation) with a machine learning model!
@@ -112,6 +121,8 @@ remark: I almost don't want to mention it, or as a side information, so that peo
 
 ![image: Drawing a straight baseline.](img/segment/baseline_straight.gif "You can draw straight baselines.")
 
+- To draw a line with more than two points directly, **right-click** to add each intermediate point while drawing, then left-click to finish the line. Pressing ++escape++ while drawing cancels the line.
+
 - If your text is not straight, you can add more points afterwards by clicking once on the line to make it "active", then by double-clicking, still on the line, where you want the new point to be drawn.
 
 ![image: Adding new coordinates points to a baseline.](img/segment/adding_point_baseline.gif "You can add coordinate points on a text line by double-clicking  at the desired location on the baseline.")
@@ -122,14 +133,14 @@ remark: I almost don't want to mention it, or as a side information, so that peo
 
 Other line manipulations include:
 
-- Deleting a point in an active line by clicking on it, then click on the yellow thrashcan button or press ++ctrl+delete++. Be careful, clicking on the red trashcan or press ++delete++ will delete the whole line and not just the active point.
+- Deleting a point in an active line by clicking on it, then open the **delete** menu and choose "Delete selected points", or press ++ctrl+delete++. Be careful, choosing "Delete all selected lines" or pressing ++delete++ will delete the whole line and not just the active point. (In the legacy interface, these are the yellow and red trashcan buttons.)
 
 ![image: Deleting coordinates point on a baseline.](img/segment/delete_point_baseline.gif "You can delete a coordinate point on a baseline by clicking on it, then click on the thrash button or press ++ctrl+delete++.")
 
 !!! tip "More dexterity to activate a point"
     Selecting/Activating a point can be difficult (click quite not exactly on it and you start drawing a new segment...). This is why you should know that the lasso technique will make you life easier: make sure your line is active, then hold ++shift++ and click and drag on the image to create a selection rectangle over the squares you want to select. Once active, they will appear in black.  
 
-- Cutting through one or several text lines using the scissors tool (++c++). This is particularly helpful for documents with multiple columns. But, you will only be able to draw a straight rectangle so if your image is skewed, it will require more work.
+- Cutting through one or several text lines using the **Cut** tool (++c++). This is particularly helpful for documents with multiple columns. But, you will only be able to draw a straight rectangle so if your image is skewed, it will require more work.
 
 ![image: Cutting a text line.](img/segment/scissors.gif "You can cut one or several text lines using the scissors tool (++c++).")
 
@@ -140,13 +151,16 @@ Other line manipulations include:
 !!! tip
     All advanced features are described in a help window, just click on **`?`** in the Segmentation panel.
 
-    You should also check [the shortcut page](shortcuts.md#edition-page---segmentation-panel) in this documentation!
+    You should also check [the shortcut page](shortcuts.md#edition-page-segmentation-panel) in this documentation!
 
 ### Draw the masks
 
-By default, only the baselines are shown in the "Segmentation" panel: you can toggle the display of the masks by clicking on the "mask button" (shortcut ++m++). Masks appear as more or less complex polygons, sometimes missing the highest or lowest part of the letters, or missing diacritics.
+By default, only the baselines are shown in the "Segmentation" panel: you can display the masks by switching to **Masks** mode (shortcut ++m++), and go back to baselines with **Lines** mode (++l++). Masks appear as more or less complex polygons, sometimes missing the highest or lowest part of the letters, or missing diacritics.
 
-eScriptorium asynchronously calculates the mask associated with each segment. When it is the first time that a line is manually drawn on an image, you have to manually trigger the mask calculation. The reason is to let you finish drawing all the baselines you want before starting a background job. When mask calculation is not automatically active, a **thumbs up** button will appear at the top of the panel. Simply click on the **thumbs up** button to start it.
+eScriptorium asynchronously calculates the mask associated with each segment. When it is the first time that a line is manually drawn on an image, you have to manually trigger the mask calculation. The reason is to let you finish drawing all the baselines you want before starting a background job. As long as the page has no mask, a **Calculate masks** button (a thumbs up) appears in the toolbar of the panel. Simply click on it to start the calculation.
+
+!!! Note "Legacy interface"
+    In the legacy interface, the **mask button** (shortcut ++m++) toggles the display of the masks, and the **thumbs up** button appears at the top of the panel.
 
 ![image: Triggering the automatic calculation of masks](img/segment/calculate_masks.gif "You can manually activate the mask calculation by pressing the calculate masks button.")
 
@@ -157,16 +171,21 @@ eScriptorium asynchronously calculates the mask associated with each segment. Wh
 
 As mentioned above, regions and lines are ordered. The reading order of the text lines is calculated automatically as a background task (asynchronously). There are two ways to control the line order:
 
-- You can display the reading order of the lines on the “Segmentation” panel by clicking on the **Toggle ordering display** button or by pressing ++l++.
+- You can display the reading order of the lines on the “Segmentation” panel by clicking on the **Line numbering** button or by pressing ++n++.
 
-- You can also use the “Text” panel (shortcut ++ctrl+5++) where the transcription will appear as a succession of lines. Each line is associated to a number, corresponding to the reading order.
+- You can also use the “Text / Line Ordering” panel where the transcription will appear as a succession of lines. Each line is associated to a number, corresponding to the reading order.
+
+!!! Note "Legacy interface"
+    In the legacy interface, the display of the reading order is toggled with the **Toggle ordering display** button or with ++l++, and the text panel is toggled with ++control+5++.
+
+The toolbar of the segmentation panel has a toggle (robot icon) described as "Toggle automatic reordering on line creation/deletion". It is on by default: the reading order is recalculated each time a line is created or deleted. When you switch it off, a **Reorder lines manually** button appears next to it, to recalculate the order whenever you decide to. Switching it off is useful if you have manually fixed the order and do not want to lose your changes while editing lines.
 
 Reading order doesn't affect the transcription task but it will affect how the text is exported. In some cases the reading order is crucial so you will want to control and correct it, while in other cases it is not important or not necessary.
 
 !!! warning "Fix reading order last"
     It is possible to fix the reading order at any time, before or after running the transcription task, but in general, it is recommended to do it only after you are done fixing the regions and the lines because in some versions of the software, creating, deleting or modifying a line will start an automatic recalculation of the reading order : you don't want to work for nothing.
 
-Manually modifying the reading order is done in the "Text" panel (where, after the transcription, reading order problems would be the most visible). Click on “Toggle sorting mode”: now a simple drag and drop is enough to carry out the modifications.
+Manually modifying the reading order is done in the "Text / Line Ordering" panel (where, after the transcription, reading order problems would be the most visible). Click on “Toggle sorting mode”: now a simple drag and drop is enough to carry out the modifications.
 
 ![image: Line reordering](img/segment/line_order.gif "You can reorder text lines in eScriptorium.")
 
@@ -192,45 +211,66 @@ Labeling lines and regions allows you to associate types to them. Labeling is ha
 
 ### Define the ontology
 
-The ontology panel is one of the tabs you can access when you are working in a document (also accessible via `{base_url}/document/{document-id}/ontology/`).
-
-Region types and lines types are defined in two different sections of the form.
+In the new interface, the ontology is edited in the **Ontology** modal, opened with the "Ontology" button of the editor navigation bar. It has five tabs: Region Types, Line Types, Part Types, Text Annotations and Image Annotations. In the legacy interface, the ontology is one of the tabs you can access when you are working in a document (also accessible via `{base_url}/document/{document-id}/ontology/`), where region types and lines types are defined in different sections of the form.
 
 ![image: Ontology tab](img/segment/ontology_tab.png "Illustration of the ontology tab.")
 
-By default, eScriptorium documents are created with four active region types:
+By default, new eScriptorium documents are created with the following types:
 
-- Commentary
-- Illustration
-- Main
-- Title
+Region types:
 
-And four inactive line types:
+- DamageZone
+- DigitizationArtefactZone
+- DropCapitalZone
+- GraphicZone
+- MainZone
+- MarginTextZone
+- MusicZone
+- NumberingZone
+- QuireMarksZone
+- RunningTitleZone
+- SealZone
+- StampZone
+- TableZone
+- TitlePageZone
 
-- Correction
-- Main
-- Numbering
-- Signature
+Line types:
 
-You can use them or deactivate them to use your own. Simply check or uncheck the box next to a type to activate/deactivate it. Remember to click on the "Update" button to save the changes.
+- DefaultLine
+- DropCapitalLine
+- HeadingLine
+- InterlinearLine
+- MusicLine
+
+These names follow the [SegmOnto vocabulary](https://segmonto.github.io/). Documents created before this default ontology was introduced keep the types they already had.
+
+You can use them or deactivate them to use your own. In the Ontology modal, the default types are listed under "Default Region Types" / "Default Line Types": simply check or uncheck the box next to a type to activate/deactivate it. Remember to click on the "Save" button to save the changes (the legacy form uses an "Update" button instead).
 
 ![image: Deactivating default text regions](img/segment/default_text_regions.gif "Modifying the text region ontology by deactivating default region types.")
 
 !!! note "More region/line types"
     When you import the segmentation/transcription [from XML files](import.md#import-segmentation-and-transcription), new region and line types are created automatically to match the ontology used in the imported documents.
 
-To create your own types, write the desired name for the new region in the dedicated field and then click on the **`+`** button. Again, remember to click on the "Update" button to save the changes.
+To create your own types, click on the **Add New** button under "Custom Region Types" (or "Custom Line Types"), then write the name of the new type. Again, remember to click on the "Save" button to save the changes. In the legacy interface, write the desired name in the dedicated field and click on the **`+`** button, then on "Update".
 
 ![image: Creating a custom ontology](img/segment/create_text_regions_ontology.gif "Adding region types to the text region ontology.")
+
+### Part types
+
+The "Part Types" tab of the Ontology modal works in the same way as the region and line types: it defines the types that can be given to the elements (pages or images) of the document. Part types have no colour.
+
+### Import and export an ontology
+
+In the legacy interface, the Ontology page has **Import** and **Export** buttons at the top right. Export downloads the ontology of the document, and Import loads an ontology file into the document (the import form is titled "Import an ontology in this document"). These buttons are not part of the new interface's Ontology modal: switch to the legacy interface to use them.
 
 !!! Tip "Use SegmOnto"
     Efforts to homogenize the names of custom regions have lead to the creation of the [SegmOnto vocabulary](https://segmonto.github.io/). On top of making your data compatible with others', it will help you decide faster what types are commonly used for regions and lines.
 
 ### Typing lines and regions
 
-Back to the segmentation panel: you can add a label to a region or a line by clicking on them and then by clicking on the 'Set the type on all selected lines/regions' button, or by pressing ++t++. A dropdown menu should appear with the custom labels you created, along with some custom shortcuts. Remember to toggle the region edition mode to assign types to regions!
+Back to the segmentation panel: you can add a label to a region or a line by clicking on them and then by clicking on the **Change type** button of the toolbar, or by pressing ++t++. A dropdown menu should appear with the types of the ontology, each followed by a number: press that number to choose the type. Remember to switch to Regions mode to assign types to regions!
 
 ![image: Labeling a text region ](img/segment/labeling_text_regions.gif "We click on a text region and label it with a label from the text region ontology.")
 
 !!! tip
-    You can change the color of a text region in eScriptorium in the **images** tab by clicking on **editor settings**.
+    You can change the color of a region type or of a line type in the **Color** column of the Ontology modal (Region Types and Line Types tabs). In the legacy interface, use the **Editor settings** button (cogs icon) in the header of the segmentation panel, which has colour pickers for baselines, line direction hints (by type) and regions (by type).
