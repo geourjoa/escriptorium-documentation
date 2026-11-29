@@ -21,7 +21,7 @@ The different categories that you want to use for annotation are activated and m
 !!! Note "Legacy interface"
     In the [legacy interface](index.md#two-interfaces), the ontology is a page of the document (also accessible at `{base_url}/document/{doc_id}/ontology`). See in particular in the 3 last items of the page: "Annotations components", "Image Annotations" and "Text Annotations".
 
-![image: screenshot of the section of Ontology dedicated to image and text annotations](img/annotate/ontology.png "The three items in Ontology dedicated to image and text annotation.")
+![image: screenshot of the Image Annotations tab of the Ontology window](img/annotate/ontology.png "The Ontology window has a Text Annotations tab and an Image Annotations tab.")
 
 ## Annotation components
 

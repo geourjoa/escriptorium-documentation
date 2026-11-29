@@ -86,7 +86,7 @@ Once you click on "Create", at the bottom of the form, the document is created a
 
 Before moving on to the next step, make sure your form contains the following information (name, script, read direction, line position and metadata):
 
-![image: screenshot of the form filled with the correction values (name, main script, read direction, line offset, metadata)](img/quick_start/document_description.png "Make sure the form is filled as shown in this image")
+![image: screenshot of the Edit Document form filled with the values given above (name, script, read direction, line position)](img/quick_start/document_description.png "Make sure the form is filled as shown in this image")
 
 ## Importing images
 

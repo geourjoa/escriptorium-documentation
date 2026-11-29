@@ -25,7 +25,7 @@ There are multiples was to access the edition page, for example:
 - from the document dashboard, by clicking on `Edit last updated Element`,
 - from a document's Images page, by clicking on the "Edit" button on one of the thumbnails.
 
-![image: a screenshot of the Edit page with all the panels activated](img/terminology/panels.png "From left to right: Metadata, Source Image, Segmentation, Transcription, Text")
+![image: a screenshot of the Edit page with three panels open](img/terminology/panels.png "From left to right: Segmentation, Transcription, Text / Line Ordering. The new interface shows up to three panels at once.")
 
 There are 5 panels:
 

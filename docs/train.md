@@ -144,7 +144,7 @@ eScriptorium follows Kraken's behavior when selecting the best model. It is not 
 
 It displays information about the status of the task (queued, running, finished, crashed, canceled), its execution time and the resources used to complete it (CPU/GPU). You can click on "Details" to get more information on the task.  
 
-![image: Control training task from the task reports](img/train/task_reports.png "There are three training tasks displayed: one if finished, one was canceled and one is running.")
+![image: Control training task from the task reports](img/train/task_reports.png "The My Tasks page lists your tasks with their state, duration and CPU/GPU cost.")
 
 ---
 

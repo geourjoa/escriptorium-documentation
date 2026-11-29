@@ -31,13 +31,13 @@ A search query can be performed in all the projects at once, or inside only one 
 
 On the home page and on the "My Project", the scope of the search will be, by default, set to "all projects", as mentioned in the search hint.
 
-![image: Screenshot of the search bar on the homepage](img/search/search_homepage.png "When you are on the homepage, the scope of the search is all the projects.")
+![image: Screenshot of the Search menu of the navigation bar](img/search/search_homepage.png "In the new interface, the Search menu of the navigation bar opens the search page or Find and Replace.")
 
-![image: Screenshot of the search bar on the projects page](img/search/search_myprojects.png "When you are on the projects page, the scope of the search is all the projects.")
+![image: Screenshot of the search page](img/search/search_myprojects.png "On the search page, the scope is all the projects unless you pick one in the drop-down menu.")
 
 On a project's dashboard, the scope of the search will be, by default, set to the current project, as mentioned in the search hint.
 
-![image: Screenshot of the search bar on the projects page](img/search/search_project2.png "When you are on a project dashboard, the scope of the search is the current project.")
+![image: Screenshot of the Search Project panel on a project dashboard](img/search/search_project2.png "On a project dashboard, the Search Project panel searches the current project.")
 
 On a document's dashboard, a selection menu allows you to narrow the search down to a specific [transcription version](transcribe.md#transcription-versions), or, as set by default, to apply it to all the transcription versions available for the current document.
 
@@ -67,13 +67,13 @@ It is possible to filter the results by projects using the drop down menu at the
 
 ## Fuzzy matches
 
-Results will contain exact matches (1), fuzzy matches (2) or contextual matches (3).  
+Results will contain exact matches, fuzzy matches or contextual matches (the terms are found in the previous or next line).  
 
 Fuzzy matches include different cases, but also textual variations ("testaments" is a match to the "testament" query). Currently, it is not possible to tune how strict the fuzzy matching should be.  
 
 Contextual matches are lines whose context (previous or next line) contain the query.  
 
-![image: Illustration of the different types of results](img/search/search_results_anot.png "The query return exact matches (1), fuzzy matches (2) and contextual matches (3).")
+![image: Illustration of the different types of results](img/search/search_results_anot.png "The query morning returns a fuzzy match (MORHINE, a recognition error) and contextual matches, where the term is found in the previous or next line.")
 
 !!! Tips
     Using `"` allows you to search for an exact expression. `Royal canin` will return all the lines matching "royal" or "canin", whereas `"Royal canin"` will return the lines matching the expression.

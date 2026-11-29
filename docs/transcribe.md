@@ -30,7 +30,7 @@ Two panels allow you to manually modify the transcription:
 - the 4th panel, called "Transcription" (++control+4++),
 - and the 5th panel, called "Text" (++control+5++).
 
-![image: Screenshot of the 5 activated panels (Transcription panel framed in red, Text panel framed in blue) ](img/transcribe/transcription_text_panels.png "The 4th and the 5th panels are for manually editing the transcription")
+![image: Screenshot of the Segmentation, Transcription and Text / Line Ordering panels](img/transcribe/transcription_text_panels.png "The Transcription panel (middle) and the Text / Line Ordering panel (right) are for manually editing the transcription")
 
 !!! Tip
     If your transcription project requires using special characters, you can set and use a [virtual keyboard](virtual_keyboard.md).
@@ -39,7 +39,7 @@ Two panels allow you to manually modify the transcription:
 
 The "Transcription" panel displays the text in a way that imitates the layout of the document.  
 
-![image: Transcription panel on eScriptorium (access button framed in red)](img/transcribe/transcription_panel.png "Transcription panel on eScriptorium (access button framed in red)")  
+![image: Transcription panel on eScriptorium, next to the Segmentation panel](img/transcribe/transcription_panel.png "Transcription panel on eScriptorium (right), next to the Segmentation panel")  
 
 To start transcribing, click on the line you want to edit (it will be highlighted in the "Image" panel). An input window will appear where you can type the text corresponding to the line image that is displayed.  
 
@@ -55,7 +55,7 @@ You can also modify an existing transcription. The technique is the same as for 
 
 This panel displays the transcription as a plain succession of text lines, according to the line order visible in the [segmentation](segment.md) panel. Hovering over a line in the "Text" panel will highlight it on the image if the "segmentation" panel is toggled.
 
-![image: Text panel on eScriptorium (access button framed in red)](img/transcribe/text_panel.png "Text panel on eScriptorium (access button framed in red)")
+![image: Text / Line Ordering panel on eScriptorium](img/transcribe/text_panel.png "Text / Line Ordering panel on eScriptorium")
 
 Transcribing with the text panel is similar to typing in a simple text editor: pressing ++enter++ will make you switch to the next line and you can use ++arrow-up++ and ++arrow-down++ to navigate between the lines.
 
