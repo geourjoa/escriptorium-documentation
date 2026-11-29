@@ -16,6 +16,15 @@ If you run eScriptorium on your own machine and want to activate the search feat
 
 When search is activated, it appears as a search bar in the middle of the navigation bar, at the top of the page. The search bar includes different options depending on the page.  
 
+!!! Note "Two interfaces"
+    The description above is that of the **legacy interface**. In the new interface (see [Two interfaces](index.md#two-interfaces)), there is no search bar in the navigation bar. Search is reached from:
+
+    - the "Search" button of the global navigation bar (with the eScriptorium logo), which opens a menu with "Search" (`{base_url}/search/`) and "Find and Replace" (`{base_url}/find-replace/`), a search across all your projects;
+    - the "Search Project" panel in the side bar of a project page;
+    - the "Search Document" panel in the side bar of a document page.
+
+    Each panel is titled "Search Text in Project" or "Search Text in Document", and has a "Text to search" field and a "Search" button. These entries only appear if search is activated on the instance.
+
 ## Search scope
 
 A search query can be performed in all the projects at once, or inside only one project, or, within a document, on a specific [transcription version](transcribe.md#transcription-versions).
@@ -50,6 +59,12 @@ To use the search feature, type your query in the search bar and click on the ma
 
 It is possible to filter the results by projects using the drop down menu at the top of the page. You can also modify the query by changing the text in the search bar. To apply the filter or update the query string, simply click on the "search" button.
 
+## Search syntax
+
+- Terms **without quotation marks** are searched with fuzzy matching: small spelling differences and textual variations are accepted.
+- Terms **between quotation marks** (`"..."`) are searched as an exact phrase: the words must appear together, in this order.
+- You can mix both in the same query. Every part must match: for example, `"Royal canin" food` returns the lines matching the exact expression "Royal canin" and a fuzzy match of "food". The search hint of the search form reminds you that surrounding one or more terms with quotation marks deactivates fuzziness.
+
 ## Fuzzy matches
 
 Results will contain exact matches (1), fuzzy matches (2) or contextual matches (3).  
@@ -66,3 +81,23 @@ Contextual matches are lines whose context (previous or next line) contain the q
 ## Indexation delays
 
 A transcription is not immediately available to search since it needs to be indexed by ElasticSearch. For this reason, you shouldn't expect the query to return anything if you have just uploaded your transcription or applied a transcription model.
+
+## Find and replace
+
+The "Find & Replace" page (`{base_url}/find-replace/`) lets you look for a text in your transcriptions and, optionally, replace it. In the legacy interface, click on the "Find & Replace" button next to the search button of the navigation bar; in the new interface, use the "Find and Replace" entry of the "Search" menu of the global navigation bar (with the eScriptorium logo).
+
+Unlike the search above, find and replace does not rely on ElasticSearch: it queries the database directly, so lines are available immediately after being edited. However, its entry points are hidden when search is deactivated on the instance.
+
+The form contains:
+
+- a mode: "Word by word" (default) or "Regular expression". In "Word by word" mode, the text to find is split on spaces and each word is searched separately. In "Regular expression" mode, the text to find (and the replacement, which can refer to groups) must be a valid regular expression, otherwise the form shows an error;
+- "Text to find";
+- "Text to replace" (optional);
+- a project drop-down menu ("All projects" by default).
+
+The scope can be narrowed down to one project, one document, one transcription layer, or one image, using the project drop-down menu or the "Filter results by this part" link on each result. Results are displayed as lines with their image, 5 per page, and with the replacement previewed when a replacement text is entered.
+
+To replace, fill "Text to replace", click on "Find" to preview the changes, then on "Replace all". The replacement is run in the background on all the matching lines of the selected scope.
+
+!!! Warning
+    Replacing text requires selecting a single project: if a replacement text is entered while "All projects" is selected, the request is refused ("You cannot find and replace text across multiple projects at once, please pick a single project before submitting your request."). The replacement is applied to every matching line of the scope, not only to the displayed page of results; check the preview carefully.

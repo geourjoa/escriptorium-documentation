@@ -19,9 +19,25 @@ Since you are free to set the labels you want, it is difficult to illustrate all
 - tagging the state of publication of a document composing a dataset;
 - tagging the quality of a document's transcription (ex: "ground truth", "gold", "silver", etc)
 
-Creating, assigning, un-assigning and removing tags is done on a project dashboard. From "My projects", simply click on a project's name to access the project's dashboard (equivalent to `{base_url}/project/{project-slug}/documents/`).
+!!! Note "Two interfaces"
+    eScriptorium has a new interface (the default for new accounts) and a legacy one, see [Two interfaces](index.md#two-interfaces). The sections below describe the **legacy interface** ("Assign Tags", "Manage Tags", side panel); the section "Tags in the new interface" explains how tags work in the new one.
+
+Creating, assigning, un-assigning and removing tags is done on a project dashboard in the legacy interface. From "My projects", simply click on a project's name to access the project's dashboard (equivalent to `{base_url}/project/{project-slug}/documents/`).
+
+## Tags in the new interface
+
+In the new interface, the project page lists the documents of the project in a table with a "Document Tags" column.
+
+- **Create a tag and assign it to a document:** click on "Create New" to create a document, or open an existing document and choose "Edit" in its menu. In the "Create New Document" / "Edit Document" window, the "Tags" field lists the existing tags as checkable labels: tick or untick them to assign or unassign them. To create a tag, type its name in the "Add/search tags" field (typing also filters the list), then click on the "Create a tag" button and pick a color among the proposed ones. The new tag is selected automatically. Click on "Create" or "Save" to apply the assignment to the document.
+- **Filter documents by tags:** on the project page, the filter bar ("Filter by:") offers a name search and a "Tags" filter. In "Filter Tags", tick the tags (or "Select All" / "Select None", or use the text field to find a tag), choose the operator "AND" or "OR", and click on "Apply Filter". An "Untagged" checkbox lets you also retrieve the documents without any tag (it is not available with "AND"). Unlike in the legacy interface, the operator can be changed.
+
+!!! Note
+    In the new interface, there is no window to rename, recolor or delete an existing tag: those actions are only available in the legacy interface (see below).
 
 ## Add a tag to a document
+
+!!! Note "Legacy interface"
+    The rest of this page describes the legacy interface.
 
 By default, your project doesn't contain any tag. There are two ways to create and assign new tags: to one document at a time, or to several documents at a time.
 
@@ -31,7 +47,7 @@ To create and assign a tag to a document, click on the "Assign Tags" button in t
 
 To create and assign a tag to several documents at a time, select the documents by checking the boxes on the first column and then click on the "Manage tags" button. It will open a pop-up where you can type the name of a tag to create it. As soon as you click outside of the field, the tag is created. You can change the color before starting to type, or after its creation.
 
-![image: assigning a tag to several documents by clicking on the 'Manage tags'](img/tags/one_tag_to_several_docs.gif "Add one or several tags to several documents by clicking on 'Manage Tagss'")
+![image: assigning a tag to several documents by clicking on the 'Manage tags'](img/tags/one_tag_to_several_docs.gif "Add one or several tags to several documents by clicking on 'Manage Tags'")
 
 ## Filter documents using tags
 

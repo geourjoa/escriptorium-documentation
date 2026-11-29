@@ -15,6 +15,9 @@ Transcription is a step that comes after [manually](segment.md) or [automaticall
 
 Manual transcription is usually necessary to produce training materials or when reviewing the result of an automatic transcription. The following section introduces the two panels dedicated to creating or modifying the transcription, as well as some related features.
 
+!!! Note "Two interfaces"
+    eScriptorium has a new interface (the default for new accounts) and a legacy one. See [Two interfaces](index.md#two-interfaces). The panels, buttons and key shortcuts described below are those of the **legacy interface**; the paragraphs flagged "New interface" describe how the same tasks are done in the new one.
+
 ## Where to find the transcription features
 
 To work on the transcription manually, you need to be on the "Edit" tab of a document dashboard (`{base_url}/document/{document-id}/images/`), which is available:
@@ -78,6 +81,9 @@ In Sorting mode, you can select one or several lines at a time before using drag
 
 ### Manage transcriptions
 
+!!! Note "New interface"
+    In the editor, click on the "Transcriptions" button (hover text; the button is labelled "Manage Transcriptions" for screen readers) in the top navigation bar. A "Transcriptions" window lists the layers of the document with their name, creation date and comments. Click on the pencil to edit a layer's name or comments (confirm with the check mark or cancel with the cross), then click on "Save"; the "Save" and "Cancel" buttons only appear once something was changed. The trash button asks for confirmation ("Are you sure you want to delete ...?") before deleting the layer.
+
 A document can be associated simultaneously to several versions of transcription. Each version has its own name.  
 
 - There is always a default version, called "manual",
@@ -94,6 +100,9 @@ To display the list of available transcription versions, click on the drop-down 
 
 ![image: Versions of transcription.](img/transcribe/transcription_version.gif "Versions of transcription")
 
+!!! Note "Legacy interface"
+    The following applies to the legacy interface.
+
 To delete a transcription version, click on the "Transcription management" button (blue button with the gear) in the top-right corner. The "Delete" button will delete the chosen version **irrevocably for ALL the images of the document**.
 
 !!! Danger
@@ -101,10 +110,24 @@ To delete a transcription version, click on the "Transcription management" butto
 
 ![image: Deletion of transcription.](img/transcribe/delete_version.gif "Deletion of transcription")
 
+### Copy a transcription layer
+
+!!! Note "New interface"
+    This is only available in the new interface.
+
+You can copy the content of one transcription layer into another one, for the current page only. This is useful, for example, to start correcting an automatic transcription without altering the original.
+
+1. In the editor, display the layer you want to copy in the transcription panel (it is the layer chosen in the layer drop-down menu of the panel).
+2. Click on the "Copy layer" button in the toolbar of the panel. Pending edits are saved first, so they are copied too.
+3. In the "Copy transcription layer" window, fill the "Copy to" field: select an existing layer in the "Existing Layers" list, or type a new name to create a new layer.
+4. Click on "Copy".
+
+If you choose an existing layer, a warning reminds you that all the lines of the page will match the source, empty ones included, and that the old text stays in each line's history. A layer cannot be copied onto itself.
+
 ## Transcription history
 
 !!! Note
-    This is only available in the "Transcription" panel.
+    In the legacy interface, this is only available in the "Transcription" panel. In the new interface, it is in the line window (see below).
 
 It is possible to keep track of the changes made on a transcription line by line. To do so, you can click on one line from the transcription and select "+Toggle history" with which you can see the changes made.
 
@@ -114,10 +137,16 @@ The parts in red indicate the deleted characters, those in green indicate the ad
 
 ![image: History of the transcription.](img/transcribe/toggle_history.gif "History of the transcription")
 
+!!! Note "New interface"
+    Click on a line to open the line window. It shows the line image, which you can zoom with the mouse wheel or the "Zoom in", "Zoom out" and "Reset zoom and position" buttons of the window header (double-click on the image to reset the zoom), and, unless the text is vertical, resize by dragging the handle at the bottom of the image ("Reset image height" restores it). Below the input field, two collapsible sections replace the legacy toggles: "Transcription history", which lists the previous states of the line (or "No history to display"), and "Transcription comparison".
+
 ### Compare transcriptions
 
-!!! Note
-    This is only available in the "Transcription" panel.
+!!! Note "Legacy interface"
+    In the legacy interface, this is only available in the "Transcription" panel.
+
+!!! Note "New interface"
+    Open the line window, expand "Transcription comparison", then use the "Select" drop-down menu (it then shows the number of layers selected) to tick the layers to compare, or click "Select All" / "Select None". The text of each selected layer for this line is displayed next to the layer name, the displayed layer being marked "(current)".
 
 It is possible to compare several versions of a transcription.  
 
