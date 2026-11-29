@@ -47,7 +47,7 @@ There are 5 panels:
 5. **Text** (++control+5++), used for:
     - [other transcription features](transcribe.md#editing-with-the-text-panel)
     - adding [textual annotations](annotate.md#text-annotations)
-    - changing the [order of the lines](segment.md#reordering)
+    - changing the [order of the lines](segment.md#reordering-lines)
 
 
 !!! Tip

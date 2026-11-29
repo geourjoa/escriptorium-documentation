@@ -15,6 +15,15 @@ You can find more information about eScriptorium and the context of its producti
 
 The goal of this documentation is to facilitate learning how to use the application as beginners or advanced users.
 
+## Two interfaces
+
+eScriptorium currently offers two versions of its user interface:
+
+- the **new interface**, which is the default for new accounts;
+- the **legacy interface**, which you can switch to from your profile: go to "Profile" → "Profile Settings", and in the "Information" tab tick the "Legacy mode" checkbox. Unticking it brings you back to the new interface.
+
+Some features exist only in one of the two interfaces. Many screenshots and animations in this documentation were taken in the legacy interface and have not been replaced yet: button positions and labels may differ slightly in the new interface. Where the difference matters, the text says so.
+
 ## Quick start 🚀
 
 The [**Quick-start**](quick-start.md) is intended as a tutorial to introduce completely new users to the basics of using eScriptorium. It should be envisioned as a gateway to the walkthrough section which is much more detailed.

@@ -10,6 +10,9 @@ In this section, we offer a short tutorial whose goal is to get you acquainted w
 
 First of all, you need to make sure that you [possess an account](FAQ.md#how-can-i-have-an-escriptorium-account) either on a local installation of eScriptorium or on an online server. Then you can follow the instructions below:
 
+!!! Note "Two interfaces"
+    This tutorial describes the new interface, which is the default for new accounts. The screenshots and animations were taken in the legacy interface and may look slightly different. See [Two interfaces](index.md#two-interfaces).
+
 [TOC]
 
 ## Forewords on URL syntax in this tutorial
@@ -26,7 +29,10 @@ As long as you are not logged in the application, many pages will not be accessi
 
 ![image: scrolling on the homepage of eScriptorium and logging into the application](img/quick_start/browsing_homepage_and_login.gif "Browsing the homepage before logging into the application (v. v0.13.4b)")
 
-After successfully logging in, you are sent to `{base_url}/projects/` which is your overall dashboard. This page can also be accessed by clicking on "My Projects" in the top navigation bar (the link only appears when you are logged in).
+After successfully logging in, you are sent to `{base_url}/projects/` which is your overall dashboard. This page can also be accessed by clicking on "Projects" in the navigation bar (the link only appears when you are logged in).
+
+!!! Note "Legacy interface"
+    In the legacy interface, this link is called "My Projects" and is located in the top navigation bar.
 
 ## Creating a new project
 
@@ -39,10 +45,10 @@ In eScriptorium, the data is organized inside **projects** which contain **docum
 
 You need to have at least one project in your dashboard to create and/or access a document and use eScriptorium's annotation features. Let's create a new project then!
 
-Go to "My Projects" (`{base_url}/projects/`) by clicking on "My Projects" in the nav bar. It will display a list of projects, or an empty page. Now click on the "Create new Project" button: it will open a new page where you can simply type the name of your future project before clicking on "Create". For this tutorial, let's name the project "Sandbox project".
+Go to "Projects" (`{base_url}/projects/`) by clicking on "Projects" in the navigation bar. It will display a list of projects, or an empty page. Now click on the "Create New" button: it will open a window where you can type the name of your future project (the other fields, such as the link to project guidelines, the transcription font and the tags, are optional) before clicking on "Create". For this tutorial, let's name the project "Sandbox project".
 
-!!! Danger "Before creating a new project"
-    Currently, **it is not possible to delete or rename a project**. We strongly advise you to first consider the actual necessity of creating a new project, and secondly to give enough reflection time to choosing the name of your new project. For example, you should avoid names such as "1" or "project" or "blah blah" to make it easier for you identify your projects later, when you will have several projects.  
+!!! Tip "Choosing a project name"
+    A project can be renamed or deleted later (from the projects list, or from the project's page), but it is still worth choosing a meaningful name, such as not "1" or "project", to identify your projects easily when you have several of them.  
     Also, note that if you share your project or a document with another user, your project will appear in their list of projects as you named it. Therefore, **the name of the project should be meaningful and compatible with sharing it with other users** (avoid such names as "my project" for example).
 
 !!! Note "Skip this step if..."
@@ -54,28 +60,31 @@ Go to "My Projects" (`{base_url}/projects/`) by clicking on "My Projects" in the
 
 As detailed in the [walkthrough](walkthrough.md) section, you can only [import](import.md) images and data inside a document. So, let's now create a document!
 
-To access your project dashboard, go to "My Projects" (`{base_url}/projects/`), then click on the name of your project (it should be "Sandbox project" if you followed the instructions from the previous step). 
+To access your project dashboard, go to "Projects" (`{base_url}/projects/`), then click on the name of your project (it should be "Sandbox project" if you followed the instructions from the previous step). 
 
-The project dashboard displays a list of documents: it is currently empty since we just created the project. Click on "Create new Document" to open a form and create a new document.
+The project dashboard displays a list of documents: it is currently empty since we just created the project. Click on the "Create New" button, next to the "Documents" title, to open a form and create a new document.
 
-This form is much more detailed than the one to create a project, but many of these fields are optional:
+This form is much more detailed than the one to create a project, but some of these fields are optional:
 
-- **(mandatory) the document's name:** it will be the name of the document as displayed on the project dashboard, you will be able to change it as many times as you want, but you should probably not make it too long. Let's fill it with "Gallery of Fashion (01/1800)".
-- **(optional) the main script:** this is an element of metadata, it will not have any impact of the way the document is handled by the application. In the case of our tutorial, we will import a printed document written in English, so we select "Latin": English is written with the Latin alphabet. You could decide to leave it empty.
-- **(mandatory) read direction:** you must choose the reading direction of your document (left to right or right to left). For this tutorial, since the document is in English, we opt for "left to right". This parameter is very important because it will change how eScriptorium handles the reading direction of your [segments](segment.md). <!-- todo: add link to section of segment that would explain what happens when not set correctly -->
-- **(mandatory) line offset:** let's set it to "baseline" (if you want more information on this option, see the [segment](segment.md) <!-- todo: add link to section of segment that would normally explain that --> section.)
-- **confidence visualization checkbox:** as explained further in the documentation <!-- todo: add a link when the doc exists --> checking this box will slightly change the way the transcription appear in the application. Let's leave it unchecked.
-- **(optional) metadata:** this is a series of free fields where you can associate a value to a key. For example, this allows you to keep track of all the annotators working on your document. When [importing images via IIIF](import.md#3-from-iiif), this section of the document is automatically filled with the metadata contained in the IIIF manifest. You can edit this section as many times as you want. For now, let's just put the ARK <!-- todo: add explanation on what ARK is --> identifier from the French national library, where the images were taken from:  
+- **(mandatory) Name:** it will be the name of the document as displayed on the project dashboard, you will be able to change it as many times as you want, but you should probably not make it too long. Let's fill it with "Gallery of Fashion (01/1800)".
+- **(mandatory) Script:** this is an element of metadata, it will not have any impact of the way the document is handled by the application. In the case of our tutorial, we will import a printed document written in English, so we select "Latin": English is written with the Latin alphabet.
+- **(mandatory) Read Direction:** you must choose the reading direction of your document (left to right or right to left). For this tutorial, since the document is in English, we opt for "Left to right". This parameter is very important because it will change how eScriptorium handles the reading direction of your [segments](segment.md). <!-- todo: add link to section of segment that would explain what happens when not set correctly -->
+- **(mandatory) Line Position:** the position of the line relative to its polygon. Let's set it to "Baseline" (if you want more information on this option, see the [segment](segment.md) <!-- todo: add link to section of segment that would normally explain that --> section.)
+- **(optional) Transcription Font:** the font used to display the transcription of this document in the editor. Leave it on "Default" to inherit the font of the project, of your profile or the built-in font.
+- **(optional) Metadata:** this is a series of free fields where you can associate a value to a key. For example, this allows you to keep track of all the annotators working on your document. When [importing images via IIIF](import.md#3-from-iiif), this section of the document is automatically filled with the metadata contained in the IIIF manifest. You can edit this section as many times as you want. For now, let's just put the ARK <!-- todo: add explanation on what ARK is --> identifier from the French national library, where the images were taken from:  
 
     > "BnF ID" = "ark:/12148/bpt6k10750420"[^1].
 
 [^1]: If you add `https://gallica.bnf.fr/` in front of this value, you will be able to view [the whole document on Gallica](https://gallica.bnf.fr/ark:/12148/bpt6k10750420/), the French national library's online library.
 
-Once you click on "Create", at the bottom of the form, a green message will appear, confirming the creation of the new document. You can modify any information in this form and click on the button now displaying "Update" to save the changes.
+Once you click on "Create", at the bottom of the form, the document is created and appears in the list. You can modify any information later by editing the document: the button then displays "Save".
+
+!!! Note "Legacy interface"
+    The legacy form also contains a "confidence visualization" checkbox, which slightly changes the way the transcription appears in the editor, and its button displays "Update" instead of "Save".
 
 ![image: creating a new document in eScriptorium](img/quick_start/create_my_first_document.gif "From the homepage to a project dashboard, where we create a new document (v. v0.13.4b)")
 
-Before moving on to the next step, make sure your form contains the following information:
+Before moving on to the next step, make sure your form contains the following information (name, script, read direction, line position and metadata):
 
 ![image: screenshot of the form filled with the correction values (name, main script, read direction, line offset, metadata)](img/quick_start/document_description.png "Make sure the form is filled as shown in this image")
 
@@ -94,7 +103,10 @@ It contains 5 images taken from the French national Library's online library, [G
 
 ![image: screenshot of the file explorer showing the 5 image files in the downloadable archive](img/quick_start/demo_images_content.png "There are five images in the downloadable demo file, all taken from the same Gallica document.")
 
-To import them in the application, got to the corresponding document's dashboard and click on the "Images" tab (`{base_url}/document/{document_id}/images/`). Click in the "dropping" area to open the file explorer and select the images. Do not refresh the page until all the images are loaded! 
+To import them in the application, go to the corresponding document's dashboard and open its "Images" page (`{base_url}/document/{document_id}/images/`). Click on the "Import" button: a window titled "Import Elements" opens, with the "Images" mode selected. Drop the images in the window or click in it to open the file explorer and select them. Do not close the window or refresh the page until all the images are loaded! 
+
+!!! Note "Legacy interface"
+    In the legacy interface, the images are dropped directly in the dashed "dropping" area displayed at the top of the "Images" tab.
 
 For each of the image, a new thumbnail appears. If you go back to the project's dashboard, you can see that our document now contains five images.
 
@@ -104,11 +116,14 @@ For each of the image, a new thumbnail appears. If you go back to the project's 
 
 Now that the images are loaded on the application, we need to apply a segmentation model in order to detect the layout of the documents and locate the lines of text. This step is necessary before applying a recognition model to predict the transcription.
 
-Let's go back to the document's dashboard and click on the "Images" tab (`{base_url}/document/{document_id}/images/`). Each thumbnail allows you to interact with one of the document's pages. Select the first page by clicking on the checkbox at the top of thumbnail (it should become black) and then click on the "Segment" button just above.
+Let's go back to the document's "Images" page (`{base_url}/document/{document_id}/images/`). Each thumbnail allows you to interact with one of the document's pages. Select the first page by clicking on the checkbox at the top of thumbnail and then click on the "Segment" button above the list of images.
 
-As explained [in the documentation](segment.md#overview-of-the-segmentation-panel), it will open a panel where we can enter a configuration for the segmentation and layout detection task.
+As explained [in the documentation](predict.md#predict-the-segmentation), it will open a window where we can enter a configuration for the segmentation and layout detection task.
 
-To familiarize with the segmentation interface, we will start with solely detecting the lines on the image. Select the default segmentation model ("default (blla.mlmodel)"), the "Lines Baselines and Masks" and the "Horizontal l2r" options. Make sure the "Override" box is checked and click on "Segment". While the segmentation task in running, a yellow button appears on the thumbnail: it allows you to stop the process if necessary.
+To familiarize with the segmentation interface, we will start with solely detecting the lines on the image. Select the default segmentation model ("Default Segmentation Model") in the "Model" field, tick "Lines" in the "Include" field (leave "Regions" unticked for now) and choose "Horizontal Left to Right" as "Text Direction". The option "Overwrite Existing Segmentation and Transcriptions" is unticked by default: leave it so, since our page has no segmentation yet. Click on "Segment". While the segmentation task in running, the thumbnail shows that the page is being processed.
+
+!!! Note "Legacy interface"
+    In the legacy interface, the same panel offers the "default (blla.mlmodel)" model, the "Lines Baselines and Masks" and "Horizontal l2r" options, and an "Override" box. Make sure this box is checked and click on "Segment"; a yellow button appears on the thumbnail and allows you to stop the process if necessary.
 
 Once the task is over, it is possible to see the result by clicking on the "Edit" button, on the thumbnail.
 
@@ -125,7 +140,7 @@ Ideally, you should always control the result of the segmentation step before st
 Contrary to the segmentation task, eScriptorium does not systematically provide a default recognition model for the transcription task. Since our document contains printed English, we will use the Manu McFrench model. It is normally designed for French texts, but it is capable of reading printed English as well with relatively good results.
 
 !!! Note "Skip this part if..."
-    You can skip this part if you already have access to the Manu McFrench model in your application. To know whether or not it is the case, go to the models page by clicking on "My Models" in the top nav bar.
+    You can skip this part if you already have access to the Manu McFrench model in your application. To know whether or not it is the case, go to the models page by clicking on "Models" in the navigation menu.
     
     On Inria's eScriptorium server, for example, several models are "public", which means they are accessible to all users. Manu McFrench is one of them.
 
@@ -133,7 +148,7 @@ Contrary to the segmentation task, eScriptorium does not systematically provide 
 
 Click on [this link](https://doi.org/10.5281/zenodo.6657809) and download the "HTR-United-Manu_McFrench.mlmodel" file.  
 
-Let's now [import the model](import.md#import-models) on the application: click on "My Models" in the navigation menu at the top of the window, then click on "Import a model". It will open a new page (`{base_url}/models/new/`) where you select the model to upload and give it a name ("HTR-United-Manu_McFrench (demo)" in the case of our demo). Click on "Upload" and wait until the model is loaded: it now appears in the list of models.
+Let's now [import the model](import.md#import-models) on the application: click on "Models" in the navigation menu, then click on "Upload a model". It will open a new page (`{base_url}/models/new/`) where you select the model to upload and give it a name ("HTR-United-Manu_McFrench (demo)" in the case of our demo). Click on "Upload" and wait until the model is loaded: it now appears in the list of models.
 
 ![image: animation showing the process to upload a model in the application. At the end, we show that the model now appears in the list of available models.](img/quick_start/import_model.gif "Uploading a model is straightforward but you should avoid uploading several times the same model.")
 
@@ -141,7 +156,7 @@ Let's now [import the model](import.md#import-models) on the application: click 
 
 Now that we have a transcription model, let's go back to our document dashboard. Starting a recognition task is similar to starting a segmentation tasks: we select the first image (the image we previously segmented) by checking the box at the top of the thumbnail and click on the "Transcribe" button.
 
-A shorter form appears, where we select the recognition model to be used. If you successfully uploaded Manu McFrench previously, the model now appears in the list of available models. Select it, and click on "Transcribe". Like before, a yellow button appears on the thumbnail, allowing you to stop the process if necessary.
+A shorter form appears, with two fields: the "Model" to be used, and the "Layer Name", which is the name of the transcription layer where the result will be stored (select an existing layer or enter a new name). If you successfully uploaded Manu McFrench previously, the model now appears in the list of available models. Select it, choose a layer name and click on "Transcribe". Like before, the thumbnail shows that the page is being processed.
 
 Once the task is over, it is possible to see the result by clicking on the "Edit" button, on the thumbnail.
 
@@ -153,7 +168,7 @@ Once the task is over, it is possible to see the result by clicking on the "Edit
 
 ## Manually correct the segmentation and the transcription
 
-Let's look at the result of our automatic segmentation and transcription. Click on the "Edit" button and make sure to activate the "Segmentation" (++ctrl+3++) and "Transcription" (++ctrl+4++) panels. You can deactivate the other panels. <!-- todo: add a link to an overview description of the panels -->
+Let's look at the result of our automatic segmentation and transcription. Click on the "Edit" button and make sure the "Segmentation" and "Transcription" panels are open: in the new interface, use "Add Panel" or "Change Panel" in the editor toolbar (up to three panels at once); in the legacy interface, toggle them with ++ctrl+3++ and ++ctrl+4++. You can close the other panels. <!-- todo: add a link to an overview description of the panels -->
 
 In the image below, we see that one line was incorrectly segmented (therefore its transcription is incomplete) and a total of eight segments contains incorrect transcriptions. We highlighted the errors in red.
 
@@ -181,11 +196,11 @@ Let's do one more modification in the segmentation panel: we can add a region to
 !!! Note "You can skip this part if..."
     You don't have to do this part if you are not comfortable with the segmentation panel, it will not be necessary for the rest of the tutorial.
 
-Regions are essential to organize the lines on an image : they allow you to group lines together<!-- todo: add link to regions description in the segmentation page-->. Switch to "region mode" by clicking on the corresponding button at the top of the segmentation panel (or press ++r++). Now, if you click anywhere on the segmentation panel, you will start drawing a region (a rectangle). Click anywhere else on the image to finish drawing the region.
+Regions are essential to organize the lines on an image : they allow you to group lines together<!-- todo: add link to regions description in the segmentation page-->. Switch to "region mode" by clicking on the corresponding button at the top of the segmentation panel (or press ++r++). In the new interface, also pick the "Add region" tool (++a++). Now, if you click anywhere on the segmentation panel, you will start drawing a region (a rectangle). Click anywhere else on the image to finish drawing the region.
 
 Similarly to lines, you can activate a region by clicking on it. You can then change its shape by moving the points (click and hold next to a point then move the cursor), or even double click inside the active region, next to a border to create a new point. Note that there are more things to do with regions, they are described in the [segmentation page](segment.md).
 
-Once you are satisfied with the shape of your region, click outside the segmentation panel to deactivate the region. You can also directly switch back to line mode by clicking on the corresponding button at the top of the segmentation panel.
+Once you are satisfied with the shape of your region, click outside the segmentation panel to deactivate the region. You can also directly switch back to line mode by clicking on the corresponding button at the top of the segmentation panel (++l++ in the new interface, ++r++ again in the legacy one).
 
 Back in line mode, you can select several lines at a time : hold ++shift++ down and click and hold anywhere on the segmentation panel to start drawing a selection region. Then use the button on the left side of the image to link the selected line to the region (or press ++y++). You can also unlink them (++u++).
 
@@ -193,7 +208,7 @@ Back in line mode, you can select several lines at a time : hold ++shift++ down 
 
 The lines linked to a region will now be considered as one logical block. Lines that are not linked to a region are called "orphan lines" in the application.<!-- todo: add a link to how you can easily spot orphan line using the "display order" button in the segmentation panel -->
 
-To finish this step, you can reset the zoom (click on the corresponding button on the left of the image or press ++control+backspace++), switch back to region mode to draw two more regions, then switch back to line mode. One easy way to make sure that no line is an orphan is use the ++control+a++ shortcut (select all) and press ++y++. The lines are automatically assigned to the regions on top of which they are drawn.
+To finish this step, you can reset the zoom (click on the "Reset zoom" button or press ++control+0++ in the new interface, ++control+backspace++ in the legacy one), switch back to region mode to draw two more regions, then switch back to line mode. One easy way to make sure that no line is an orphan is use the ++control+a++ shortcut (select all) and press ++y++. The lines are automatically assigned to the regions on top of which they are drawn.
 
 ![image: animation showing the process to reset the zoom, draw the missing regions and link all the lines to a region.](img/quick_start/draw_all_regions.gif "eScriptorium's shortcut are very useful!")
 
@@ -204,11 +219,11 @@ To finish this step, you can reset the zoom (click on the corresponding button o
 
 Fixing the transcription is easier. You can find a lot of information on how to handle manual annotation for the transcription in the [dedicated page](transcribe.md).
 
-First, let's use the segmentation panel to control the order of the lines. We only have one column of text, so our lines should be read from top to bottom. Click on the "Toggle ordering display" button (or press ++l++).
+First, let's use the segmentation panel to control the order of the lines. We only have one column of text, so our lines should be read from top to bottom. Click on the line numbering button (or press ++n++ in the new interface, ++l++ in the legacy one).
 
 ![image: animation showing how to check the order of the lines in the segmentation panel.](img/quick_start/check_line_order.gif "Checking the order of the lines")
 
-If you need to fix the order of the line, you can check the documentation [here](segment.md#reordering).
+If you need to fix the order of the line, you can check the documentation [here](segment.md#reordering-lines).
 
 Now, let's click on the first line, in the ["Transcription" panel](transcribe.md#editing-with-the-transcription-panel), and use the interface to correct the text. Pressing ++enter++ allows us to save the modification and move to the next segment of text.
 

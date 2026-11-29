@@ -12,11 +12,11 @@ date: 2023-02-13
 
 eScriptorium allows users to export models that were previously imported, or models they trained.
 
-To do so, go to the "My Models" page, accessible via the navigation bar, in the upper right section of the interface, or via `{base_url}/models/`.
+To do so, go to the "Models" page, accessible via the navigation bar, or via `{base_url}/models/`.
 
 All models linked to a specific account are listed there with their metadata.
 
-You can export a model with the download button, located after all its metadata on the right. It will then download a file with the `.mlmodel` extension.
+You can export a model with the download button, located after all its metadata on the right. It will then download the model file, with the `.mlmodel` extension (older models) or the `.safetensors` extension, depending on the model.
 
 !!! Note
     A model will either have the `Segment` role if it is a segmentation model, or the `Recognize` role if it is a transcription model. See the [train](train.md) section for more details.
@@ -25,11 +25,14 @@ You can export a model with the download button, located after all its metadata 
 
 ## Export annotations
 
-eScriptorium allows users to export annotations (segmentation and transcription), with or without images, to three different [output formats](#selecting-the-output-format).  
+eScriptorium allows users to export annotations (segmentation and transcription), with or without images, to several different [output formats](#select-the-output-format).  
 
 The exporting feature is located in the "Images" tab (also accessible at `{base_url}/document/{document-id}/images/`), inside an eScriptorium document.  
 
-Select the relevant document-parts by ticking their checkboxes, then click on the "Export" button, next to the "Import" button. A pop-up box then appears. It allows to set four parameters for the export.
+Select the relevant document-parts by ticking their checkboxes, then click on the "Export" button, next to the "Import" button. A pop-up box then appears. It allows to set several parameters for the export: the transcription, the file format, whether to include images and characters, and the region types.
+
+!!! Note "Legacy interface"
+    The screenshots of this page show the legacy interface, where the pop-up has four parameters (transcription, format, images, region types) and the result is offered through a green message box. See [Two interfaces](index.md#two-interfaces).
 
 !!! Tip
     You can select multiple documents at once by pressing the ++shift++ key.
@@ -55,17 +58,22 @@ In the first drop-down menu, you can select which transcription version is to be
 
 ### Select the output format
 
-In the second drop-down menu, you can select between three output formats:
+In the "File Format" drop-down menu, you can select between the following output formats:
 
 - Text for plain text  
-- PAGE for [PAGE XML](http://www.primaresearch.org/publications/ICPR2010_Pletschacher_PAGE)
+- PAGE (labelled "PageXML") for [PAGE XML](http://www.primaresearch.org/publications/ICPR2010_Pletschacher_PAGE)
 - ALTO for [XML ALTO](https://www.loc.gov/standards/alto/) (Analyzed Layout and Text Object)
+- OpenITI Markdown ("OpenITI mARkdown") and OpenITI TEI XML, which are only available when the administrators of your instance enabled them (see [Administration](administrators.md#optional-features))
+
+A fourth format, JSON, is used by the "Download Archive" feature, see [below](#download-an-archive).
 
 ![image: Illustration of the drop-down menu for selecting the output format](img/export/escriptorium_export_format.gif "Choosing the output format.")
 
 ### Include or exclude images
 
-You can include the images corresponding to the selected document-parts by ticking the "Include images" checkbox.
+You can include the images corresponding to the selected document-parts by ticking the "Include images" checkbox (not available for the Text format).
+
+The "Include Characters" checkbox adds the character-level data to the export. As explained in the pop-up, this data is only present for transcriptions coming from automatic recognition and is invalidated by manual edition.
 
 As mentioned in the export pop-up box, and depending on the images' size, including images in the export can significantly increase the time to produce and download the export.
 
@@ -88,9 +96,10 @@ You can export a region type even though it does not contain any transcription. 
 
 ### Download the export
 
-Once all options are set, click on the "Export" button at the bottom of the pop-up.  
+Once all options are set, click on the "Export" button at the bottom of the pop-up. A message confirms that the export was queued. When it is ready, the file is available on the "My Exports" page (see [below](#find-previous-exports)).
 
-As soon as the export is ready, a green message box will appear in the upper-right section of the interface, providing you with a download link. Click on "Download" to download the txt file or the zip file resulting from your export.
+!!! Note "Legacy interface"
+    In the legacy interface, as soon as the export is ready, a green message box will appear in the upper-right section of the interface, providing you with a download link. Click on "Download" to download the txt file or the zip file resulting from your export.
 
 When exporting ALTO and PAGE, the exported file is saved as a zip file containing an XML file per document-part, the corresponding images if included, as well as a METS XML file describing the ensemble.
 
@@ -99,8 +108,21 @@ When exporting plain text, clicking on "Download" will redirect you to a new URL
 ![image: Illustration of the export](img/export/escriptorium_export_download.gif "Stating the export task and downloading the result.")
 
 !!! Tip
-    If you plan on doing several exports, we recommend to close the green message-box after each export (after downloading the file of course).  
+    In the legacy interface, if you plan on doing several exports, we recommend to close the green message-box after each export (after downloading the file of course).  
+
+### Download an archive
+
+To get a full copy of a document, open the menu next to the "Export" button (the button with three dots) and choose "Download Archive". The pop-up exports the document as a full JSON archive, with almost all its data. You only choose:
+
+- the "Archive format": ZIP (`.zip`) or Gzipped Tar (`.tar.gz`);
+- whether to "Include images".
+
+Click on "Download": the archive is queued and, once ready, it appears on the "My Exports" page.
 
 ### Find previous exports
 
-Each export is provided a unique permanent link. You can save it, for example to automatically re-download it later without having to set the whole export again but it is also possible to find the links to all your previous exports in the [Profile page, under the "Files" tab](users.md#review-and-edit-your-profile).
+Exports and archives are listed on the "My Exports" page (`{base_url}/downloads/`), reachable from the "Tasks" menu of the navigation bar. For each of them the page shows its label, type, size, creation date, expiration date and the number of times it was downloaded, with "Download" and "Delete" buttons.
+
+Downloads are not kept forever: they are removed automatically after a number of days that you can change in your profile ("Profile" → "Profile Settings" → "Information" tab, field "Download retention days"). The default is 30 days, and 0 disables the automatic cleanup for your account. The "Expires" column shows "Never" in that case.
+
+Each export is also provided a unique permanent link while it is available. Older exports can also be found in the [Profile page, under the "Files" tab](users.md#review-and-edit-your-profile).

@@ -96,12 +96,3 @@ If you use a [local deployment](https://gitlab.com/scripta/escriptorium/-/wikis/
 eScriptorium is a decentralized software, which means that there are as many databases as there are instances of eScriptorium. It is impossible to synchronize two instances, unless they share the same database, which is unlikely.
 
 You can, however, update the content of your projects and documents from one instance to another with the help of the [export](export.md) and [import](import.md) features. For this, you need to have an account on both the source and the target instances.
-
-### What is onboarding? How can I reset it?
-
-Onboarding is a mini tutorial explaining the basics of eScriptorium to new users. It will take the form of several boxes highlighting and documenting certain areas of the interface.  
-
-Any user can reset onboarding by going into their profile and clicking "Reset onboarding".
-
-!!! Tip "More info"  
-     For more information on the Profile page, see [user-related features](users.md)
