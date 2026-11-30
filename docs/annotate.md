@@ -101,7 +101,7 @@ Text annotation is very similar to Image annotation: you can create, remove, mod
 
 To apply a text annotation, add the "Text / Line Ordering" panel from the Edit page (in the legacy interface, the "Text" panel, ++control+5++). Click on the button corresponding to the category of annotation you want to add and then select a portion of text. Click on "OK" to save the annotation.  
 
-![image: illustration of how to apply a text annotation](img/annotate/use_text_annotation.gif "Here, we apply an existing text annotation category ('CO') by activating its button, selecting the corresponding words in the text, then clicking on "Ok"")
+![image: illustration of how to apply a text annotation](img/annotate/use_text_annotation.gif "Here, we apply an existing text annotation category, 'CO', by activating its button, selecting the corresponding words in the text, then clicking on 'Ok'")
 
 Removing a text annotation is similar to removing an image annotation: click on the annotation and click on the trash-can icon.
 
