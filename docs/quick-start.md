@@ -27,7 +27,7 @@ This syntax is used throughout this documentation.
 
 As long as you are not logged in the application, many pages will not be accessible to you. To log in the application, go to your application homepage, and click on "Login", then enter your username and your password. You can find more information about this step [here](users.md#login-and-logout).
 
-![image: scrolling on the homepage of eScriptorium and logging into the application](img/quick_start/browsing_homepage_and_login.gif "Browsing the homepage before logging into the application (v. v0.13.4b)")
+![image: scrolling on the homepage of eScriptorium and logging into the application](img/quick_start/browsing_homepage_and_login.gif "Browsing the homepage before logging into the application")
 
 After successfully logging in, you are sent to `{base_url}/projects/` which is your overall dashboard. This page can also be accessed by clicking on "Projects" in the navigation bar (the link only appears when you are logged in).
 
@@ -54,7 +54,7 @@ Go to "Projects" (`{base_url}/projects/`) by clicking on "Projects" in the navig
 !!! Note "Skip this step if..."
     Skip this step if you already have a project you can use as a sandbox.
 
-![image: creating a new project in eScriptorium](img/quick_start/create_my_first_project.gif "From the homepage to the project dashboard, where we create a new project (v. v0.13.4b)")
+![image: creating a new project in eScriptorium](img/quick_start/create_my_first_project.gif "From the homepage to the project dashboard, where we create a new project (named \"My first project\" in this animation)")
 
 ## Creating a new document
 
@@ -82,7 +82,7 @@ Once you click on "Create", at the bottom of the form, the document is created a
 !!! Note "Legacy interface"
     The legacy form also contains a "confidence visualization" checkbox, which slightly changes the way the transcription appears in the editor, and its button displays "Update" instead of "Save".
 
-![image: creating a new document in eScriptorium](img/quick_start/create_my_first_document.gif "From the homepage to a project dashboard, where we create a new document (v. v0.13.4b)")
+![image: creating a new document in eScriptorium](img/quick_start/create_my_first_document.gif "From the projects list to a project dashboard, where we create a new document and fill in its form")
 
 Before moving on to the next step, make sure your form contains the following information (name, script, read direction, line position and metadata):
 
@@ -183,7 +183,7 @@ When you are satisfied and want to deactivate the line, you can press ++escape++
 !!! Note
     If you click inside the segmentation panel, you will deactivate the line but you will also start drawing a new line. Press ++escape++ if this happens.
 
-![image: animation showing the process to open the edition mode, activate the transcription and segmentation panels, select and correct a line.](img/quick_start/fix_baseline.gif "We can correct the points through which a baseline pass using the segmentation panel inside the Edit window.")
+![image: animation showing how to select a badly drawn baseline in the segmentation panel and move its end point to correct it.](img/quick_start/fix_baseline.gif "We can correct the points through which a baseline pass using the segmentation panel inside the Edit window.")
 
 If this is too difficult, you can also make the line active (click on the blue line) and press the red button showing a trash icon on the side of the panel (or press ++delete++). It will delete the line and you can draw a new one. In such a case, you lose the transcription that had been created for the deleted segment.
 
@@ -227,7 +227,7 @@ If you need to fix the order of the line, you can check the documentation [here]
 
 Now, let's click on the first line, in the ["Transcription" panel](transcribe.md#editing-with-the-transcription-panel), and use the interface to correct the text. Pressing ++enter++ allows us to save the modification and move to the next segment of text.
 
-![image: animation showing how to correct the transcription using the transcription panel, as described in the detailed documentation.](img/quick_start/fix_transcription.gif "Fixing the transcription")
+![image: animation showing how to correct the transcription in the Transcription panel: click a line, fix the text in the line window, press Enter to save and move to the next line.](img/quick_start/fix_transcription.gif "Fixing the transcription: click a line, correct its text and press Enter.")
 
 !!! Tip "Some keys don't work?"
     Sometimes, when both the segmentation and the transcription panels are active, the browser doesn't know how to interpret our pressing the keys, especially when they correspond to short cuts. This is often the case with the letter "T". To avoid this, you can simply refresh the page after having used the segmentation panel.

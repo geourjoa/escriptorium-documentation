@@ -45,9 +45,9 @@ To create and assign a tag to a document, click on the "Assign Tags" button in t
 
 ![image: assigning a tag to a document by clicking on the 'Assign tags' on the document row](img/tags/one_tag_to_one_doc.gif "Add one or several tags to a document by clicking on 'Assign tags' on the document row")
 
-To create and assign a tag to several documents at a time, select the documents by checking the boxes on the first column and then click on the "Manage tags" button. It will open a pop-up where you can type the name of a tag to create it. As soon as you click outside of the field, the tag is created. You can change the color before starting to type, or after its creation.
+To create and assign a tag to several documents at a time, select the documents by checking the boxes on the first column and then click on the "Manage tags" button. It will open a pop-up where you can type the name of a tag to create it. As soon as you click outside of the field, the tag is created. You can change the color before starting to type, or after its creation. Then tick the box on the left of the tag to assign it to the selected documents.
 
-![image: assigning a tag to several documents by clicking on the 'Manage tags'](img/tags/one_tag_to_several_docs.gif "Add one or several tags to several documents by clicking on 'Manage Tags'")
+![image: assigning a tag to several documents by clicking on the 'Manage tags'](img/tags/one_tag_to_several_docs.gif "Select several documents, click on 'Manage Tags' and type the name of a new tag; ticking the box next to the tag then assigns it to the selected documents.")
 
 ## Filter documents using tags
 
@@ -69,7 +69,7 @@ A tag's color can be changed in the "Manage Tags" module. This is particularly u
 
 To unassign a tag from a document, click on "Assign Tags" in the document's row. Then, use the select menu to uncheck the tags to assign one or several existing tag(s) or unassign tags. The modification will only affect the current document.
 
-![image: click on "Assign Tags" to open the corresponding module, then use the select menu to activate or deactivate existing tags for the current document.](img/tags/change_tag_color_or_text.gif "clicking on 'Assign Tags' will open a module where you can assign or unassign tags to/from the document")
+![image: click on "Assign Tags" to open the corresponding module, then use the select menu to activate or deactivate existing tags for the current document.](img/tags/assign_or_unassign_a_tag.gif "Clicking on 'Assign Tags' opens a module where you can pick existing tags in the select menu, then 'Save'")
 
 ## Delete a tag
 

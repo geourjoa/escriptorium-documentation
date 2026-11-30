@@ -114,9 +114,7 @@ The page offers two modes, "Single" and "Bulk":
 
 In both modes, you can associate the future users to a [Team](collaborate.md#teams) you already belong to, and optionally set an expiry date: the accounts created from these invitations will expire on that date and can no longer be used afterwards.
 
-![Image: Demonstration of inviting a new user to an eScriptorium instance.](img/users/invite.gif "Demonstration of inviting a new user to an eScriptorium instance.")
-
-On the other side, the sign-up form looks like this:
+![Image: Demonstration of inviting a new user to an eScriptorium instance.](img/users/invite.gif x the other side, the sign-up form looks like this:
 
 ![Image: The recipient's form for signing-up to eScriptorium.](img/users/signup_form.png "The recipient's form for signing-up to eScriptorium.")
 

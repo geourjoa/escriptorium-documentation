@@ -18,7 +18,7 @@ Toggling the virtual keyboard can be done in the "Transcription" panel or in the
 
 ## Create a virtual keyboard
 
-It is possible to create your own virtual keyboard through the eScriptorium application by clicking "Manage keyboards", available when the virtual keyboard is toggled. Then click on "Create a new keyboard", then "Edit". In the edit panel, you can set the size of the keyboard (number of rows or columns) and configure each key by clicking on it. You can pick a glyph and then optionally assign a key binding to the key. Key binding allows you to set key board shortcuts.  
+It is possible to create your own virtual keyboard through the eScriptorium application by clicking "Manage keyboards", available when the virtual keyboard is toggled. Then click on "Create a new keyboard", then "Edit". In the edit panel, you can name the keyboard (click on "Save" next to the name), set its size (number of rows or columns) and configure each key by clicking on it. You can type or pick a glyph (then click on "Save String") and then optionally assign a key binding to the key. Key binding allows you to set key board shortcuts.  
 
 It is possible to export the resulting keyboard configuration into a JSON file which you can share with other users or simply store on your machine to import in another documents.  
 

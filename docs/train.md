@@ -71,6 +71,10 @@ In the "Train Model" section at the bottom of the page:
 
 Then click on "Start Training". A "Training job successfully queued!" message confirms that the task is placed in a queue; it will start soon. When training is finished, you will receive a notification.
 
+![image: filling in the training form to train a text recognizer in eScriptorium](img/train/train_recognizer.gif "Staging the images of a document, then filling in the form to train a text recognizer, here by fine tuning an existing model. The animation stops before the collection is saved: nothing is started.")
+
+![image: filling in the training form to train a segmenter in eScriptorium](img/train/train_segmenter.gif "Choosing the 'Segmentation' model type and naming the new model. The animation stops before the collection is saved: nothing is started.")
+
 !!! Warning
     We do not recommend checking "Overwrite existing" since it will erase the original model.
 
@@ -109,10 +113,6 @@ If training finishes without improving on the base model, you receive the warnin
 
     The checkbox "Overwrite the existing model file" erases the original model, so we do not recommend it.
 
-![image: starting a training task for a text recognizer in eScriptorium](img/train/train_recognizer.gif "Train a text recognizer in the legacy interface before cancelling the task.")
-
-![image: starting a training task in eScriptorium to create a segmenter](img/train/train_segmenter.gif "Start training a segmenter in the legacy interface and cancel the task.")
-
 ## Training parameters
 
 eScriptorium relies on Kraken's default parameters for training. Such parameters can be found browsing [Kraken's documentation](https://kraken.re/). However, it is important to note that **when [fine tuning](#fine-tuning) a model, Kraken inherits the base model's training parameters**.
@@ -136,7 +136,7 @@ When a model is trained on eScriptorium, you can see the models resulting from e
 
 eScriptorium follows Kraken's behavior when selecting the best model. It is not always the model with the highest score since the selection is designed to minimize [overfitting](#overfitting).
 
-![image: monitor training tasks from the list of models](img/train/monitor_models_list.gif "You can use the 'Models' tab to cancel a training, or monitor its progression thanks to the 'toggle versions' feature")
+![image: monitor training tasks from the list of models](img/train/monitor_models_list.gif "The Models page shows the training status of each model. When a model has epoch versions, a 'Toggle versions' button appears in its row to list them.")
 
 ### Using task reports
 

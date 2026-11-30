@@ -71,7 +71,7 @@ You can also modify an existing transcription. The technique is the same as for 
 
 Line ordering is automatically calculated during [segmentation](segment.md).  
 
-When [controlling lines order](segment.md)<!-- todo: add a more precise link to controlling line ordering -->, you may notice that some lines are mixed up. It is possible to manually change the order inside the "Text" panel, by clicking on the "Toggle sorting mode" button, at the top of the panel.  
+When [controlling lines order](segment.md)<!-- todo: add a more precise link to controlling line ordering -->, you may notice that some lines are mixed up. It is possible to manually change the order inside the "Text / Line Ordering" panel, by clicking on the "Line ordering mode" button (hover text), at the top of the panel. In the legacy interface, it is the "Toggle sorting mode" button.  
 
 In Sorting mode, you can select one or several lines at a time before using drag and drop to place them in the rightful place.
 
@@ -83,6 +83,8 @@ In Sorting mode, you can select one or several lines at a time before using drag
 
 !!! Note "New interface"
     In the editor, click on the "Transcriptions" button (hover text; the button is labelled "Manage Transcriptions" for screen readers) in the top navigation bar. A "Transcriptions" window lists the layers of the document with their name, creation date and comments. Click on the pencil to edit a layer's name or comments (confirm with the check mark or cancel with the cross), then click on "Save"; the "Save" and "Cancel" buttons only appear once something was changed. The trash button asks for confirmation ("Are you sure you want to delete ...?") before deleting the layer.
+
+![image: Deletion of a transcription layer in the Transcriptions window.](img/transcribe/delete_version.gif "Deleting a transcription layer: click on the trash button of the layer in the Transcriptions window, then confirm")
 
 A document can be associated simultaneously to several versions of transcription. Each version has its own name.  
 
@@ -96,7 +98,7 @@ A document can be associated simultaneously to several versions of transcription
 !!! Warning
     Contrary to transcription, there can only be one version of segmentation in a document (see [here](segment.md)).
 
-To display the list of available transcription versions, click on the drop-down menu in the top-right corner and choose the version you want to see.
+To display the list of available transcription versions, click on the drop-down menu in the toolbar of the "Transcription" or "Text / Line Ordering" panel (in the legacy interface, the one in the top-right corner) and choose the version you want to see.
 
 ![image: Versions of transcription.](img/transcribe/transcription_version.gif "Versions of transcription")
 
@@ -107,8 +109,6 @@ To delete a transcription version, click on the "Transcription management" butto
 
 !!! Danger
     Even when a text recognition model is applied to one of the document's page, the new version will be created at document level. This means that, even if the display is at document-part level, the creation or **deletion** of a transcription version will impact all the images of the document.
-
-![image: Deletion of transcription.](img/transcribe/delete_version.gif "Deletion of transcription")
 
 ### Copy a transcription layer
 
@@ -138,7 +138,7 @@ The parts in red indicate the deleted characters, those in green indicate the ad
 ![image: History of the transcription.](img/transcribe/toggle_history.gif "History of the transcription")
 
 !!! Note "New interface"
-    Click on a line to open the line window. It shows the line image, which you can zoom with the mouse wheel or the "Zoom in", "Zoom out" and "Reset zoom and position" buttons of the window header (double-click on the image to reset the zoom), and, unless the text is vertical, resize by dragging the handle at the bottom of the image ("Reset image height" restores it). Below the input field, two collapsible sections replace the legacy toggles: "Transcription history", which lists the previous states of the line (or "No history to display"), and "Transcription comparison".
+    Click on a line to open the line window. It shows the line image, which you can zoom with the mouse wheel or the "Zoom in", "Zoom out" and "Reset zoom and position" buttons of the window header (double-click on the image to reset the zoom), and, unless the text is vertical, resize by dragging the handle at the bottom of the image ("Reset image height" restores it). Below the input field, two collapsible sections replace the legacy toggles: "Transcription history", which lists the previous states of the line (or "No history to display"), and "Transcription comparison". In the history, each previous state is shown with the user or model responsible for it and the date of the edit; the characters that changed from the previous state are highlighted, and the button at the end of the row loads that state in the input field.
 
 ### Compare transcriptions
 

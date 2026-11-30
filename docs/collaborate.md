@@ -63,7 +63,7 @@ Choose either a group or a user (choosing one clears the other), then click on "
 !!! Note "Legacy interface"
     In the legacy interface, click on the "Share this project" button of the project dashboard. The pop-up box has a field in which you enter a username (there is no auto-completion, so you need to know the username) and tick boxes associated to the members of the teams you are part of. Then click on the "Share" button.
 
-![image: Sharing a project from a project page](img/collaborate/escriptorium_collaborate_share_project.gif "Sharing a project (legacy interface)")
+![image: Sharing a project from a project page](img/collaborate/escriptorium_collaborate_share_project.gif "Choosing a team in the Groups & Users panel of a project; the animation stops before submitting.")
 
 !!! Note
     If you enter an incorrect username, the application may still consider that sharing was successful. One way to make sure the project is actually shared to the user you want is to check that they appear in the list of users of the project.
@@ -75,7 +75,7 @@ Go to a document you own and that you want to share, and open the "Groups & User
 !!! Note "Legacy interface"
     In the legacy interface, click on the "Description" tab of the document, then on the "Share this document" button.
 
-![image: Sharing a document from the "Description" tab of a document](img/collaborate/escriptorium_collaborate_share_document.gif "Sharing a document (legacy interface)")
+![image: Sharing a document from the "Description" tab of a document](img/collaborate/escriptorium_collaborate_share_document.gif "Choosing a team in the Groups & Users panel of a document; the animation stops before submitting.")
 
 ### Stop sharing a project or a document
 
@@ -100,7 +100,7 @@ All users or teams you shared the model with are also listed here. Users will ha
 !!! Note
     You can only share a model that you own.
 
-![image: Sharing a model from the "My Models" page, with a team](img/collaborate/escriptorium_collaborate_share_model.gif "Sharing a model with a team")
+![image: Sharing a model from the "My Models" page, with a team](img/collaborate/escriptorium_collaborate_share_model.gif "Sharing a model with a team from the Models page; the animation stops before adding the right.")
 
 ### Stop sharing a model
 

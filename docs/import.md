@@ -55,7 +55,7 @@ Go to `{base_url}/document/{document-id}/images/` to access the main dashboard t
 !!! Tip  
     Example URL to try the IIIF import feature: [https://gallica.bnf.fr/iiif/ark:/12148/btv1b53026595r/manifest.json](https://gallica.bnf.fr/iiif/ark:/12148/btv1b53026595r/manifest.json)
 
-![image: Demonstration of importing images from a IIIF server](img/import/import_iiif.gif "Importing images from a IIIF server")
+![image: Demonstration of importing images from a IIIF server](img/import/import_iiif.gif "Importing images from a IIIF server (the animation uses the manifest of a public IIIF book; the import goes on in the background while the thumbnails appear)")
 
 ### 4. From a METS file
 

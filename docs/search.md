@@ -39,9 +39,9 @@ On a project's dashboard, the scope of the search will be, by default, set to th
 
 ![image: Screenshot of the Search Project panel on a project dashboard](img/search/search_project2.png "On a project dashboard, the Search Project panel searches the current project.")
 
-On a document's dashboard, a selection menu allows you to narrow the search down to a specific [transcription version](transcribe.md#transcription-versions), or, as set by default, to apply it to all the transcription versions available for the current document.
+On a document's dashboard, the "Search Document" panel searches the text of the current document, in all its [transcription versions](transcribe.md#transcription-versions). On the results page, click on the name of a transcription version, shown in parentheses under a result, to narrow the search down to that version: a message above the results reminds you of the document and of the transcription version in use.
 
-![image: Screenshot of the search bar on the projects page](img/search/search_document_tlevels.gif "When you are on a project dashboard, you can select the scope of the query as far as the transcription level is concerned.")
+![image: Searching a document, then restricting the results to one transcription version](img/search/search_document_tlevels.gif "From a document dashboard, search the document, then click on the name of a transcription version in the results to restrict the search to it.")
 
 The results of the query will be displayed as a list of text extracts along with the corresponding line of text.  
 

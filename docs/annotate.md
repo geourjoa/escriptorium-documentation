@@ -60,7 +60,7 @@ To create an new category for image annotation, open the Ontology modal, go to t
 
 Then click on "Save".
 
-![image: illustration of the process to create a new category for image annotation](img/annotate/create_image_annotation.gif "Create a new category named 'Fingerprints' for image annotation, in the Ontology panel")
+![image: illustration of the process to create a new category for image annotation](img/annotate/create_image_annotation.gif "Create a new category named 'Titles' for image annotation, in the Ontology window")
 
 Once a new category is created, the value of "Button Text" will be used to create a button in the "Image Annotation" panel in the "Edit" page.  
 
@@ -76,15 +76,15 @@ As mentioned above, there is two types of markers (rectangle or polygon) and the
 - To draw a rectangle, put the mouse on the top left corner of the part to annotate. Click on the mouse while sliding to the bottom right corner and then stop clicking. The rectangle will be created when you release the click button.
 - To draw a polygon, click on the mouse from one point around the part to annotate to another not far from it. Then, release the mouse and go to another point, click on the mouse and continue until the polygon is drawn. Once at the last point of the polygon, double click on the mouse to release. The polygon will be created.
 
-![image: illustration of the process to draw an image annotation (rectangle) over a fingerprint](img/annotate/use_image_annotation.gif "Draw an annotation (rectangle) over a fingerprint, in the Source Image panel, after activating the 'FP' button")
+![image: illustration of the process to draw an image annotation (rectangle) over a title](img/annotate/use_image_annotation.gif "Draw an annotation (rectangle) over a title, in the Image Annotation panel, after activating the 'TI' button")
 
-![image: illustration of the process to draw an image annotation (polygon) over a fingerprint](img/annotate/use_image_annotation_polygon.gif "Draw an annotation (polygon) over a fingerprint, in the Source Image panel, after activating the 'FP' button")
+![image: illustration of the process to draw an image annotation (polygon) over a title](img/annotate/use_image_annotation_polygon.gif "Draw an annotation (polygon) over a title, in the Image Annotation panel, after activating the 'TI' button")
 
 ### Remove an annotation from the image
 
 To remove an annotation from the image, click on it and press the trash-can icon. It is also possible to press ++delete++ after selecting the annotation.
 
-![image: illustration of the process to remove an annotation from an image](img/annotate/remove_image_annotation.gif "Remove an annotation by pressing the trash-can button or the delete key")
+![image: illustration of the process to remove an annotation from an image](img/annotate/remove_image_annotation.gif "Remove an annotation by selecting it and pressing the trash-can button (or the delete key)")
 
 ### Delete a category for image annotation
 
@@ -93,7 +93,7 @@ To remove an annotation from the image, click on it and press the trash-can icon
 
 To delete an existing category for image annotation, open the Ontology modal, then activate the "X" button at the end of the description of the category, then click on "Save" (in the legacy interface: "Update").  
 
-![image: illustration of the process to delete an existing category for image annotation](img/annotate/delete_image_annotation.gif "Deleting an existing category for image annotation is done from the Ontology page")
+![image: illustration of the process to delete an existing category for image annotation](img/annotate/delete_image_annotation.gif "Deleting an existing category for image annotation is done from the Ontology window")
 
 ## Text annotations
 
@@ -101,11 +101,11 @@ Text annotation is very similar to Image annotation: you can create, remove, mod
 
 To apply a text annotation, add the "Text / Line Ordering" panel from the Edit page (in the legacy interface, the "Text" panel, ++control+5++). Click on the button corresponding to the category of annotation you want to add and then select a portion of text. Click on "OK" to save the annotation.  
 
-![image: illustration of how to apply a text annotation](img/annotate/use_text_annotation.gif "In this case, we apply an already existing text annotation to the text by activating the annotation category and selecting the corresponding text")
+![image: illustration of how to apply a text annotation](img/annotate/use_text_annotation.gif "Here, we apply an existing text annotation category ('CO') by activating its button, selecting the corresponding words in the text, then clicking on "Ok"")
 
 Removing a text annotation is similar to removing an image annotation: click on the annotation and click on the trash-can icon.
 
-![image: illustration of how to remove a text annotation](img/annotate/remove_text_annotation.gif "To remove a text annotation, select it and click on the trash-can")
+![image: illustration of how to remove a text annotation](img/annotate/remove_text_annotation.gif "To remove a text annotation, click on it and then on the trash-can")
 
 ## Exporting text and image annotations
 

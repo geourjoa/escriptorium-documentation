@@ -32,12 +32,12 @@ The exporting feature is located in the "Images" tab (also accessible at `{base_
 Select the relevant document-parts by ticking their checkboxes, then click on the "Export" button, next to the "Import" button. A pop-up box then appears. It allows to set several parameters for the export: the transcription, the file format, whether to include images and characters, and the region types.
 
 !!! Note "Legacy interface"
-    The screenshots of this page show the legacy interface, where the pop-up has four parameters (transcription, format, images, region types) and the result is offered through a green message box. See [Two interfaces](index.md#two-interfaces).
+    The animations of this page show the new interface. In the legacy interface, the pop-up has four parameters (transcription, format, images, region types) and the result is offered through a green message box. See [Two interfaces](index.md#two-interfaces).
 
 !!! Tip
     You can select multiple documents at once by pressing the ++shift++ key.
 
-![image: Demonstration of selecting document-parts and then clicking on the 'Export' button](img/export/escriptorium_export_select_partdocuments.gif "Selecting document-parts and starting the export.")
+![image: Demonstration of selecting document-parts and then clicking on the 'Export' button](img/export/escriptorium_export_select_partdocuments.gif "Selecting document-parts and opening the export pop-up.")
 
 ### Select the transcription version
 
@@ -105,7 +105,7 @@ When exporting ALTO and PAGE, the exported file is saved as a zip file containin
 
 When exporting plain text, clicking on "Download" will redirect you to a new URL, displaying the plain text. All the transcriptions are concatenated as a single text file.
 
-![image: Illustration of the export](img/export/escriptorium_export_download.gif "Stating the export task and downloading the result.")
+![image: Illustration of the export](img/export/escriptorium_export_download.gif "Starting the export task, then downloading the result from the My Exports page.")
 
 !!! Tip
     In the legacy interface, if you plan on doing several exports, we recommend to close the green message-box after each export (after downloading the file of course).  

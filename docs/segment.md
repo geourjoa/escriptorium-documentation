@@ -15,7 +15,7 @@ The segmentation panel is added with the "Add Panel" button of the editor, then 
 !!! Note "Legacy interface"
     eScriptorium has [two interfaces](index.md#two-interfaces). In the legacy interface, the segmentation panel is toggled by clicking on the "Segmentation" button at the top of the page (or by pressing ++control+3++). This page describes the new interface, and mentions the differences with the legacy one where they matter.
 
-![image: Activation of the segmentation panel in eScriptorium](img/segment/segmentation_panel.gif "The 3rd panel is used to manually edit the segmentation")
+![image: Adding the segmentation panel in the editor of eScriptorium](img/segment/segmentation_panel.gif "The segmentation panel is added from the editor with Add Panel, then Segmentation")
 
 ## Forewords on segmentation
 
@@ -135,7 +135,7 @@ Other line manipulations include:
 
 - Deleting a point in an active line by clicking on it, then open the **delete** menu and choose "Delete selected points", or press ++ctrl+delete++. Be careful, choosing "Delete all selected lines" or pressing ++delete++ will delete the whole line and not just the active point. (In the legacy interface, these are the yellow and red trashcan buttons.)
 
-![image: Deleting coordinates point on a baseline.](img/segment/delete_point_baseline.gif "You can delete a coordinate point on a baseline by clicking on it, then click on the thrash button or press ++ctrl+delete++.")
+![image: Deleting coordinates point on a baseline.](img/segment/delete_point_baseline.gif "You can delete a coordinate point on a baseline by clicking on it, then choosing Delete selected points in the delete menu (or pressing ++ctrl+delete++).")
 
 !!! tip "More dexterity to activate a point"
     Selecting/Activating a point can be difficult (click quite not exactly on it and you start drawing a new segment...). This is why you should know that the lasso technique will make you life easier: make sure your line is active, then hold ++shift++ and click and drag on the image to create a selection rectangle over the squares you want to select. Once active, they will appear in black.  
